@@ -1,0 +1,58 @@
+Output:
+Testing Using Postman
+Register a normal user:
+POST : http://localhost:3000/register
+Body → raw → JSON:
+{
+"username": "rkr",
+"password": "student123"
+}
+Login:
+POST: http://localhost:3000/login
+{
+"username": "rkr",
+"password": "student123"
+}
+Postman should retain the session cookie after successful login.
+Test : Add a student
+POST
+http://localhost:3000/students
+Body → raw → JSON:
+{
+"usn": "4VV23IS001",
+"name": "Ravi",
+"branch": "ISE",
+"semester": 6
+}
+Expected response:
+{
+"message": "Student added successfully"
+}
+Test View students
+GET
+http://localhost:3000/students
+Expected response:
+{
+"message": "Student records retrieved successfully",
+"students": [
+{
+"_id": "674abc123456789012345678", "usn": "4VV23IS001",
+"name": "Ravi",
+"branch": "ISE",
+"semester": 6
+}
+]
+}
+Now test the following routes (After register, & login):
+Test HTTP method URL Expected result
+1 GET / Welcome message
+2 GET /admin 403 for user
+3 GET /students Access granted
+4 DELETE /students/101 403 for user
+5 GET /admin Access granted for
+admin
+6 DELETE /students/101 Access granted for
+admin
+7 GET /admin 401 without login
+Try for ADMIN related HTTP methods.
+Delete the student records, upload the student records
