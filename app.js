@@ -1,3 +1,4 @@
+//npm install express mongoose passport passport-local express-session bcrypt
 const express = require('express');
 const mongoose = require('mongoose');
 const session = require('express-session');
